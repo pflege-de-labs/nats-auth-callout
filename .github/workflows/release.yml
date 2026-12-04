@@ -10,12 +10,12 @@ permissions:
 
 jobs:
   guard:
-    uses: pflege-de-labs/github-workflows/.github/workflows/release-guard.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/release-guard.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
 
   # The release rebuilds its artifacts, so the tagged commit is gated here rather than by main's last CI run.
   verify:
     needs: guard
-    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     with:
       test-command: go test -race -coverprofile=coverage.out ./internal/...
       coverage-threshold: 75
@@ -24,7 +24,7 @@ jobs:
 
   image:
     needs: verify
-    uses: pflege-de-labs/github-workflows/.github/workflows/image-release.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/image-release.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: read
       packages: write
@@ -32,7 +32,7 @@ jobs:
 
   secobserve:
     needs: image
-    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: read
       packages: read
