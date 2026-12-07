@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // GlobalAccount is the implicit account of users defined in static NATS config.
