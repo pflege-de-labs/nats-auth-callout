@@ -2,6 +2,8 @@ module github.com/pflege-de-labs/nats-auth-callout
 
 go 1.27
 
+toolchain go1.27.5
+
 require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/alecthomas/kong-yaml v0.2.0
