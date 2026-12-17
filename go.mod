@@ -10,7 +10,7 @@ require (
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/go-jose/go-jose/v4 v4.1.9
-	github.com/nats-io/jwt/v2 v2.8.3
+	github.com/nats-io/jwt/v2 v2.9.1
 	github.com/nats-io/nats.go v1.56.0
 	github.com/nats-io/nkeys v0.5.1
 	github.com/prometheus/client_golang v1.25.0
