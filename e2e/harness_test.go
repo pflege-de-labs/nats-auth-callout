@@ -28,7 +28,7 @@ import (
 	"github.com/testcontainers/testcontainers-go/wait"
 )
 
-const keycloakImage = "quay.io/keycloak/keycloak:26.8.2"
+const keycloakImage = "quay.io/keycloak/keycloak:26.8.3"
 
 var devcontainer = filepath.Join("..", ".devcontainer")
 
