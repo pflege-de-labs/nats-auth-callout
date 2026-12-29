@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   checks:
-    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@cfdce4ad294797101b5719d16bef06fa12e4f7f0 # v2.0.1
     with:
       test-command: go test -race -coverprofile=coverage.out ./internal/...
       coverage-threshold: 75
@@ -35,7 +35,7 @@ jobs:
 
   image:
     needs: [checks, e2e]
-    uses: pflege-de-labs/github-workflows/.github/workflows/image-build.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/image-build.yml@cfdce4ad294797101b5719d16bef06fa12e4f7f0 # v2.0.1
     permissions:
       contents: read
       packages: write
@@ -45,7 +45,7 @@ jobs:
   secobserve:
     needs: image
     if: github.event_name != 'pull_request'
-    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@cfdce4ad294797101b5719d16bef06fa12e4f7f0 # v2.0.1
     permissions:
       contents: read
       packages: read
